@@ -176,7 +176,7 @@ const themeHex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2
 <style>
 .text-settings{position:fixed;z-index:10;top:14px;right:14px;color:#eef6ff;font:14px system-ui,'Microsoft YaHei',sans-serif}
 .text-settings summary{cursor:pointer;float:right;padding:9px 14px;border:1px solid #a08a5a;border-radius:20px;background:#1a1208e8}
-.text-settings form{clear:both;width:min(300px,calc(100vw - 28px));margin-top:42px;padding:16px;border:1px solid #8a7a4a;border-radius:12px;background:#120c06ed;box-sizing:border-box}
+.text-settings form{clear:both;width:min(300px,calc(100vw - 28px));margin-top:42px;padding:16px;border:1px solid #8a7a4a;border-radius:12px;background:#120c06ed;box-sizing:border-box;max-height:calc(100dvh - 70px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .text-settings label{display:block;margin:12px 0 5px}
 .text-settings input[type=text]{box-sizing:border-box;width:100%;padding:8px;border-radius:6px;font:inherit}
 .text-settings p{color:#b6cadb;font-size:12px}
@@ -3147,6 +3147,9 @@ window.addEventListener('resize', () => {
   fit();
   paint(elapsed);
 }, { passive: true });
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', () => { fit(); paint(elapsed); }, { passive: true });
+}
 document.addEventListener('visibilitychange', () => { lastStamp = undefined; });
 reducedMotion.addEventListener('change', resume);
 
@@ -3189,6 +3192,9 @@ greetingInput.addEventListener('input', () => { syncMobileGreeting(); paint(elap
 document.querySelector('#hide-settings').addEventListener('click', () => {
   document.querySelector('.text-settings').open = false;
   document.body.classList.add('clean-view');
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  fit(); paint(elapsed);
+  setTimeout(() => { fit(); paint(elapsed); }, 400);
 });
 document.addEventListener('keydown', event => {
   if (event.key.toLowerCase() !== 'e' || event.ctrlKey || event.altKey || event.metaKey) return;

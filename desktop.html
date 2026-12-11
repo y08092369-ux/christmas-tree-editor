@@ -3154,6 +3154,9 @@ window.addEventListener('resize', () => {
   fit();
   paint(elapsed);
 }, { passive: true });
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', () => { fit(); paint(elapsed); }, { passive: true });
+}
 document.addEventListener('visibilitychange', () => { lastStamp = undefined; });
 reducedMotion.addEventListener('change', resume);
 
@@ -3199,6 +3202,9 @@ document.querySelector('#show-panel').addEventListener('click', () => {
 document.querySelector('#hide-settings').addEventListener('click', () => {
   document.querySelector('.text-settings').open = false;
   document.body.classList.add('clean-view');
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  fit(); paint(elapsed);
+  setTimeout(() => { fit(); paint(elapsed); }, 400);
 });
 document.addEventListener('keydown', event => {
   if (event.key.toLowerCase() !== 'e' || event.ctrlKey || event.altKey || event.metaKey) return;
